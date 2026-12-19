@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --scrollbar-thumb: #4d4d4d;
+    --scrollbar-track: #121212;
+  }
+
+  * {
+    box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    @apply bg-base text-text-primary font-sans antialiased;
+    font-size: 16px;
+  }
+
+  h1, h2, h3, h4 {
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  /* Radar animation for searching state */
+  .radar-ring {
+    @apply absolute rounded-circle border border-spotify-green opacity-0;
+    animation: radarRing 2.5s ease-out infinite;
+  }
+  .radar-ring:nth-child(2) { animation-delay: 0.6s; }
+  .radar-ring:nth-child(3) { animation-delay: 1.2s; }
+  .radar-ring:nth-child(4) { animation-delay: 1.8s; }
+
+  @keyframes radarRing {
+    0% {
+      transform: scale(0.3);
+      opacity: 0.8;
+    }
+    100% {
+      transform: scale(3.5);
+      opacity: 0;
+    }
+  }
+
+  /* Typing dots */
+  .typing-dot {
+    @apply inline-block w-1.5 h-1.5 rounded-circle bg-text-secondary;
+    animation: bounceDot 1.4s infinite ease-in-out;
+  }
+  .typing-dot:nth-child(1) { animation-delay: 0s; }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes bounceDot {
+    0%, 80%, 100% { transform: scale(0.5); opacity: 0.4; }
+    40% { transform: scale(1); opacity: 1; }
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# OS / Editor
+.DS_Store
+
+# Scratch screenshots & design/plan markdown notes
+*.png
+*.md
+
+# AI agent & tooling directories
+.agents/
+.claude/

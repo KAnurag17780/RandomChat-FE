@@ -1,0 +1,541 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RandomChat — Talk to Strangers, Stay Anonymous</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1ed760',
+        'on-primary': '#000000',
+        'primary-hover': '#1db954',
+        'primary-tint': '#003913',
+        'surface': '#121212',
+        'on-surface': '#ffffff',
+        'surface-container': '#181818',
+        'on-surface-container': '#ffffff',
+        'surface-container-high': '#1f1f1f',
+        'on-surface-container-high': '#ffffff',
+        'surface-elevated': '#252525',
+        'on-surface-elevated': '#ffffff',
+        'surface-alt': '#272727',
+        'text-secondary': '#b3b3b3',
+        'text-muted': '#cbcbcb',
+        'border-subtle': '#4d4d4d',
+        'border-outline': '#7c7c7c',
+        'light-pill': '#eeeeee',
+        'on-light-pill': '#181818',
+        'negative': '#f3727f',
+        'on-negative': '#121212',
+        'warning': '#ffa42b',
+        'on-warning': '#121212',
+        'announcement': '#539df5',
+        'on-announcement': '#121212',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'caption': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'badge': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg-bold': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md-bold': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-lg': ['14px', { lineHeight: '14px', letterSpacing: '1.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'badge': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-[1024px] flex flex-col bg-surface overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Starry / Snowy Backdrop -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0">
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1600" preserveAspectRatio="xMidYMid slice">
+        <g fill="#ffffff">
+          <circle cx="92" cy="118" r="1.2" opacity="0.48"></circle>
+          <circle cx="245" cy="64" r="1" opacity="0.38"></circle>
+          <circle cx="410" cy="182" r="1.5" opacity="0.45"></circle>
+          <circle cx="580" cy="95" r="1" opacity="0.42"></circle>
+          <circle cx="760" cy="140" r="1.2" opacity="0.4"></circle>
+          <circle cx="940" cy="72" r="1.5" opacity="0.52"></circle>
+          <circle cx="1140" cy="155" r="1" opacity="0.44"></circle>
+          <circle cx="1220" cy="240" r="1.2" opacity="0.38"></circle>
+          <circle cx="54" cy="340" r="1" opacity="0.42"></circle>
+          <circle cx="318" cy="410" r="1.2" opacity="0.38"></circle>
+          <circle cx="635" cy="310" r="1.5" opacity="0.46"></circle>
+          <circle cx="885" cy="390" r="1" opacity="0.4"></circle>
+          <circle cx="1095" cy="460" r="1.2" opacity="0.48"></circle>
+          <circle cx="168" cy="590" r="1.5" opacity="0.42"></circle>
+          <circle cx="490" cy="640" r="1" opacity="0.38"></circle>
+          <circle cx="790" cy="570" r="1.2" opacity="0.44"></circle>
+          <circle cx="1185" cy="680" r="1.5" opacity="0.48"></circle>
+          <circle cx="85" cy="830" r="1.2" opacity="0.45"></circle>
+          <circle cx="375" cy="890" r="1" opacity="0.38"></circle>
+          <circle cx="670" cy="810" r="1.5" opacity="0.42"></circle>
+          <circle cx="980" cy="920" r="1" opacity="0.4"></circle>
+          <circle cx="1210" cy="860" r="1.2" opacity="0.46"></circle>
+          <circle cx="210" cy="1120" r="1" opacity="0.42"></circle>
+          <circle cx="540" cy="1060" r="1.5" opacity="0.4"></circle>
+          <circle cx="845" cy="1180" r="1.2" opacity="0.48"></circle>
+          <circle cx="1120" cy="1090" r="1" opacity="0.38"></circle>
+          <circle cx="120" cy="1360" r="1.5" opacity="0.45"></circle>
+          <circle cx="445" cy="1420" r="1" opacity="0.4"></circle>
+          <circle cx="730" cy="1340" r="1.2" opacity="0.44"></circle>
+          <circle cx="1040" cy="1460" r="1.5" opacity="0.48"></circle>
+        </g>
+        <g fill="#1ed760">
+          <circle cx="330" cy="245" r="1.5" opacity="0.55"></circle>
+          <circle cx="1020" cy="285" r="1.5" opacity="0.5"></circle>
+          <circle cx="615" cy="720" r="1.5" opacity="0.45"></circle>
+          <circle cx="265" cy="1260" r="1.5" opacity="0.5"></circle>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Top Site Navigation -->
+    <header class="sticky top-0 z-30 bg-surface">
+      <div class="max-w-7xl mx-auto px-lg py-md flex items-center justify-between gap-md">
+        <a href="#" class="inline-flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full pr-sm">
+          <span class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">sensors</span>
+          </span>
+          <span class="font-headline text-title-md tracking-tight">
+            <span class="text-primary">Random</span><span class="text-on-surface">Chat</span>
+          </span>
+        </a>
+
+        
+
+        <div class="flex items-center gap-sm">
+          <!-- COMPONENT: button-secondary -->
+          
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="hidden sm:inline-flex items-center justify-center gap-sm bg-primary hover:bg-primary-hover text-on-primary rounded-full px-lg py-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Get Started</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10 flex-1">
+
+      <!-- Hero Section -->
+      <section class="max-w-7xl mx-auto px-lg pt-2xl pb-3xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-center">
+
+          <!-- Left Column: Brand Pitch & Primary CTA -->
+          <div class="lg:col-span-6 flex flex-col items-start gap-lg">
+            <!-- COMPONENT: badge-status -->
+            
+
+            <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+              Talk to Strangers. Stay Anonymous.
+            </h1>
+
+            <p class="font-body text-body-lg text-text-secondary max-w-prose text-pretty">
+              Anonymously connect with people around the world in real-time 1-to-1 chats. No followers. No judgement. Just conversation.
+            </p>
+
+            <!-- 3 Signature Circular Pill Badges from RandomChat -->
+            <div class="flex flex-wrap items-center gap-xl pt-xs">
+              <div class="flex flex-col items-center gap-xs">
+                <span class="w-11 h-11 rounded-full bg-surface-container-high flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+                </span>
+                <span class="font-label text-label-sm text-text-secondary uppercase">Anonymous</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs">
+                <span class="w-11 h-11 rounded-full bg-surface-container-high flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+                </span>
+                <span class="font-label text-label-sm text-text-secondary uppercase">Instant</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs">
+                <span class="w-11 h-11 rounded-full bg-surface-container-high flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">sensors</span>
+                </span>
+                <span class="font-label text-label-sm text-text-secondary uppercase">Random</span>
+              </div>
+            </div>
+
+            <!-- Primary CTA Row -->
+            <div class="flex flex-col items-start gap-sm pt-sm">
+              <div class="flex flex-wrap items-center gap-md">
+                <!-- COMPONENT: button-with-icon -->
+                <button id="hero-match-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm bg-primary hover:bg-primary-hover text-on-primary rounded-full px-xl py-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Find a Stranger</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </button>
+
+                <button type="button" class="inline-flex items-center justify-center gap-sm bg-surface-container-high hover:bg-surface-elevated text-on-surface-container-high rounded-full px-lg py-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Create Account</span>
+                </button>
+              </div>
+
+              <p class="font-caption text-caption text-text-secondary flex items-center gap-xs pl-xs">
+                <span>Press</span>
+                <kbd class="font-mono text-mono-sm bg-surface-container-high text-on-surface px-sm py-xs rounded-sm border border-border-outline">Enter</kbd>
+                <span>to jump into the live queue</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Live Chat & Interest Tags Preview -->
+          <div class="lg:col-span-6">
+            <div class="relative bg-surface-container rounded-lg p-lg flex flex-col gap-md">
+
+              <!-- Chat Session Header -->
+              <div class="flex items-center justify-between gap-md pb-sm">
+                <button id="partner-profile-toggle" type="button" class="flex items-center gap-md text-left rounded-full pr-md hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-expanded="false">
+                  <!-- COMPONENT: avatar-image -->
+                  <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Partner avatar" class="w-10 h-10 rounded-full bg-surface-elevated overflow-hidden flex items-center justify-center shrink-0">
+                    <img id="preview-avatar" src="https://lh3.googleusercontent.com/aida/ALJJyrC51_ufkAfSE57vh3JSh0kHaAkFw-wEb67A-Hs1DotusO1kK4VONB9WoeUfpO9m1rLEhp1Bh1K0Er4APyeEkIbuHotaPWZhacXNf9VZCdmH7gc_EWvTx47Ou3A_sBjRKZyXPJ1EF2yuZhRwFsDFNa_o187I3NTRFdWoXDS4UhaJy3rmZe8f5rrcUrVLy0XAarIGc_-y1czCMjF9L2VQovjBh1geArJVGdhpxubCBAhR0F2Kbw" alt="Mira Waves pseudonymous avatar" class="w-full h-full object-cover">
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-xs">
+                      <span id="preview-name" class="font-body text-body-md-bold text-on-surface">Mira Waves</span>
+                      <!-- COMPONENT: badge-dot -->
+                      <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Online" class="inline-block w-2.5 h-2.5 rounded-full bg-primary"></span>
+                    </div>
+                    <p id="preview-handle" class="font-mono text-mono-sm text-text-secondary">@mira_waves</p>
+                  </div>
+                </button>
+
+                <div class="flex items-center gap-xs">
+                  <button id="preview-next-btn" type="button" class="inline-flex items-center gap-xs bg-surface-container-high hover:bg-surface-elevated text-on-surface rounded-full px-md py-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Next</span>
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">skip_next</span>
+                  </button>
+                  <button type="button" aria-label="Block user" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-high hover:bg-surface-elevated text-negative transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">block</span>
+                  </button>
+                  <button type="button" aria-label="Report abuse" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-high hover:bg-surface-elevated text-warning transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">flag</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Collapsible Pseudonymous Profile Card Popover -->
+              <div id="partner-profile-card" hidden class="bg-surface-elevated rounded-md p-md flex flex-col gap-sm">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="font-label text-label-sm text-primary uppercase">Pseudonymous Profile Card</span>
+                  <span class="font-caption text-caption text-text-secondary">Email hidden</span>
+                </div>
+                <p id="preview-bio" class="font-body text-body-md text-text-muted">
+                  Collecting late-night synthwave playlists and indie sci-fi recs. Always up for a 5-minute music swap.
+                </p>
+                <div class="flex flex-wrap items-center gap-xs pt-xs">
+                  <span class="font-label text-label-sm bg-surface-container-high text-on-surface rounded-full px-md py-xs">Synthwave</span>
+                  <span class="font-label text-label-sm bg-surface-container-high text-on-surface rounded-full px-md py-xs">Indie Film</span>
+                  <span class="font-label text-label-sm bg-surface-container-high text-on-surface rounded-full px-md py-xs">Lo-Fi</span>
+                </div>
+              </div>
+
+              <!-- Shared Interest Tags Strip -->
+              <div class="flex flex-wrap items-center gap-xs">
+                <span class="font-caption text-caption text-text-secondary pr-xs">Shared tags:</span>
+                <!-- COMPONENT: chip-with-icon -->
+                <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-xs bg-surface-container-high hover:bg-surface-elevated text-on-surface-container-high rounded-full px-md py-xs transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">headphones</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Music</span>
+                </button>
+                <!-- COMPONENT: chip-action -->
+                <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center gap-xs bg-surface-container-high hover:bg-surface-elevated text-on-surface-container-high rounded-full px-md py-xs transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Gaming</span>
+                </button>
+                <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center gap-xs bg-surface-container-high hover:bg-surface-elevated text-on-surface-container-high rounded-full px-md py-xs transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Late-Night Talks</span>
+                </button>
+              </div>
+
+              <!-- Live Chat Messages -->
+              <div class="flex flex-col gap-sm py-sm">
+                <div class="flex justify-start">
+                  <div class="bg-surface-container-high text-on-surface rounded-md px-md py-sm max-w-sm">
+                    <p class="font-body text-body-md">Hey! Saw we both tagged Music. What track have you had on repeat this week?</p>
+                  </div>
+                </div>
+
+                <div class="flex justify-end">
+                  <div class="bg-primary text-on-primary rounded-md px-md py-sm max-w-sm">
+                    <p class="font-body text-body-md-bold">Mostly midnight lo-fi and ambient electronic while coding. You?</p>
+                    <div class="flex items-center justify-end gap-xs pt-xs opacity-80">
+                      <span class="font-caption text-caption tabular-nums">00:18</span>
+                      <span class="material-symbols-outlined text-caption" aria-hidden="true">done_all</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Typing Indicator -->
+                <div class="flex items-center gap-xs text-text-secondary pt-xs">
+                  <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">more_horiz</span>
+                  <span id="preview-typing" class="font-caption text-caption">mira_waves is typing...</span>
+                </div>
+              </div>
+
+              <!-- Simulated Message Input Bar -->
+              <div class="flex items-center gap-sm bg-surface-container-high rounded-full pl-lg pr-sm py-xs border border-border-subtle">
+                <span class="font-body text-body-md text-text-secondary flex-1">Say hello to a stranger...</span>
+                <span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_upward</span>
+                </span>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Core Features Section (All 6 Features) -->
+      <section id="features" class="max-w-7xl mx-auto px-lg py-2xl">
+        <div class="flex flex-col gap-sm mb-2xl max-w-2xl">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+            Built for Fast, Private 1-to-1 Conversations
+          </h2>
+          <p class="font-body text-body-lg text-text-secondary text-pretty">
+            Everything you need to meet someone new in seconds—and stay in control of your identity, history, and safety.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-lg items-stretch">
+
+          <!-- Feature 1: Instant 1-to-1 Random Matching -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container hover:bg-surface-elevated rounded-md p-xl transition-colors duration-state-change ease-state-change flex flex-col gap-sm">
+            <div class="flex items-center gap-sm text-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Instant 1-to-1 Random Matching</h3>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+              Jump into a live queue with a single click or press Enter and get paired immediately with someone new. Not a fit? Hit Next to skip and rematch right away.
+            </p>
+          </article>
+
+          <!-- Feature 2: Real-Time Messaging & Typing Indicators -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container hover:bg-surface-elevated rounded-md p-xl transition-colors duration-state-change ease-state-change flex flex-col gap-sm">
+            <div class="flex items-center gap-sm text-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">forum</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Real-Time Messaging &amp; Typing Indicators</h3>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+              Low-latency WebSocket chat with live typing indicators, message delivery confirmations, and automatic reconnection if your network drops.
+            </p>
+          </article>
+
+          <!-- Feature 3: Pseudonymous Profiles & Interest Tags -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container hover:bg-surface-elevated rounded-md p-xl transition-colors duration-state-change ease-state-change flex flex-col gap-sm">
+            <div class="flex items-center gap-sm text-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">badge</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Pseudonymous Profiles &amp; Interest Tags</h3>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+              Your email stays private while you customize your display name, avatar image, bio, and interest tags. Click a partner&#39;s name in chat to view their profile card, or look up users by @username.
+            </p>
+          </article>
+
+          <!-- Feature 4: Persistent Chat History -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container hover:bg-surface-elevated rounded-md p-xl transition-colors duration-state-change ease-state-change flex flex-col gap-sm">
+            <div class="flex items-center gap-sm text-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Persistent Chat History</h3>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+              Revisit past conversations anytime from the History drawer with timestamps, session outcomes, and paginated message loading.
+            </p>
+          </article>
+
+          <!-- Feature 5: Built-In Safety & Moderation -->
+          <article id="safety" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container hover:bg-surface-elevated rounded-md p-xl transition-colors duration-state-change ease-state-change flex flex-col gap-sm">
+            <div class="flex items-center gap-sm text-warning">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">shield</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Built-In Safety &amp; Moderation</h3>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+              Stay in control with one-click user blocking—preventing future rematches in either direction and unblockable anytime—plus abuse reporting for Harassment, Spam, Inappropriate Content, or Other.
+            </p>
+          </article>
+
+          <!-- Feature 6: Full Account Control & Privacy -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container hover:bg-surface-elevated rounded-md p-xl transition-colors duration-state-change ease-state-change flex flex-col gap-sm">
+            <div class="flex items-center gap-sm text-announcement">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Full Account Control &amp; Privacy</h3>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+              Session-secured accounts with instant sign-out and password-confirmed account deletion that scrubs your profile data, ends active chats, and revokes sessions immediately.
+            </p>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Bottom Conversion Band -->
+      <section id="how-it-works" class="max-w-7xl mx-auto px-lg py-2xl">
+        <div class="bg-surface-container rounded-lg p-xl md:p-2xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-xl">
+          <div class="flex flex-col gap-sm max-w-xl">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Ready to meet someone new?
+            </h2>
+            <p class="font-body text-body-lg text-text-secondary text-pretty">
+              Create your pseudonym in seconds, pick a few interest tags, and jump straight into your first 1-to-1 conversation.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-md shrink-0">
+            <button type="button" class="inline-flex items-center justify-center gap-sm bg-primary hover:bg-primary-hover text-on-primary rounded-full px-xl py-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Create Free Account</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+            <button type="button" class="inline-flex items-center justify-center gap-sm bg-surface-container-high hover:bg-surface-elevated text-on-surface border border-border-outline rounded-full px-lg py-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Sign In</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface">
+      <div class="max-w-7xl mx-auto px-lg py-xl flex flex-col sm:flex-row items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-caption" aria-hidden="true">sensors</span>
+          </span>
+          <span class="font-body text-body-md-bold text-on-surface">RandomChat</span>
+          <span class="font-caption text-caption text-text-secondary">· Anonymous 1-to-1 Matchmaking</span>
+        </div>
+
+        
+      </div>
+    </footer>
+
+  </div>
+
+  <script data-stitch-original-script="cccbb2798aa6c30f===../../images/avatar_mira.jpg|||cc7ba0bf40880d09===../../images/avatar_kai.jpg">
+    (function () {
+      var profileToggle = document.getElementById('partner-profile-toggle');
+      var profileCard = document.getElementById('partner-profile-card');
+      var nextBtn = document.getElementById('preview-next-btn');
+      var avatarEl = document.getElementById('preview-avatar');
+      var nameEl = document.getElementById('preview-name');
+      var handleEl = document.getElementById('preview-handle');
+      var bioEl = document.getElementById('preview-bio');
+      var typingEl = document.getElementById('preview-typing');
+
+      var strangers = [
+        {
+          name: 'Mira Waves',
+          handle: '@mira_waves',
+          avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrC51_ufkAfSE57vh3JSh0kHaAkFw-wEb67A-Hs1DotusO1kK4VONB9WoeUfpO9m1rLEhp1Bh1K0Er4APyeEkIbuHotaPWZhacXNf9VZCdmH7gc_EWvTx47Ou3A_sBjRKZyXPJ1EF2yuZhRwFsDFNa_o187I3NTRFdWoXDS4UhaJy3rmZe8f5rrcUrVLy0XAarIGc_-y1czCMjF9L2VQovjBh1geArJVGdhpxubCBAhR0F2Kbw',
+          bio: 'Collecting late-night synthwave playlists and indie sci-fi recs. Always up for a 5-minute music swap.'
+        },
+        {
+          name: 'Kai Synth',
+          handle: '@kai_synth',
+          avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrDYU3Z-rGc7QYwFaZhN7zSAc8HoWzPFVOd7AYxWGoEfTCETDF5grzlG3v9TWnih1pAv64iXp_KaRV7FMChtzxsa9d3eh0A-5wSYmBHfcfSLQtyd8-u2eD1Bo6bC3lcpJ7jTBw-hyVscu60MSvvNkfN354T9kSXHqCi9bnKDRzFYFJKKKKi1uv485Sc4EAlZ2D_0bJEwehT602tqrlu-Zys5Pd2oQmD1Xs3i1P1vMeiLM4xSCQ',
+          bio: 'Bedroom producer and co-op RPG fan. Looking for people to trade underrated ambient tracks with.'
+        }
+      ];
+      var currentIdx = 0;
+
+      if (profileToggle && profileCard) {
+        profileToggle.addEventListener('click', function () {
+          var isHidden = profileCard.hasAttribute('hidden');
+          if (isHidden) {
+            profileCard.removeAttribute('hidden');
+            profileToggle.setAttribute('aria-expanded', 'true');
+          } else {
+            profileCard.setAttribute('hidden', '');
+            profileToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          currentIdx = (currentIdx + 1) % strangers.length;
+          var s = strangers[currentIdx];
+          if (avatarEl) avatarEl.src = s.avatar;
+          if (nameEl) nameEl.textContent = s.name;
+          if (handleEl) handleEl.textContent = s.handle;
+          if (bioEl) bioEl.textContent = s.bio;
+          if (typingEl) typingEl.textContent = s.handle.replace('@', '') + ' is typing...';
+        });
+      }
+    })();
+  </script>
+
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>
